@@ -6,11 +6,15 @@
 {Full Stack Software Developer}{Feb. 2026 -- Present}
 {Seabuddy}{Singapore}
 \resumeItemListStart
-\resumeItem{Architected a RAG-based AI assistant using Cloudflare AutoRAG, Workers, and Hono, enabling $\sim$300 DAU to query policy documents instantly, cutting average manual lookup time by \textbf{$\sim$70\%}.}
-\resumeItem{Developed a coin-based gamification system (tasks, events, streaks) that grew DAU by \textbf{$\sim$20\%} (from $\sim$250 to $\sim$300 active users) within 60 days of launch.}
-\resumeItem{Designed a multi-tenant platform architecture with per-tenant isolated databases and async PDF ingestion pipelines (CF Queues, R2, KV), enabling onboarding of multiple shipping companies with zero cross-tenant data leakage.}
-\resumeItem{Optimized backend and database query plans, reducing P50 API latency from 320ms to 140ms (\textbf{56\%} improvement) and improving throughput under peak load.}
-\resumeItem{Shipped a React Native app (iOS/Android) with social feed, events, and real-time group chat via WebSockets, serving \textbf{1,000+} users with support for \textbf{200+} concurrent connections.}
+\resumeItem{Own end-to-end delivery of a maritime crew wellbeing platform serving \textbf{3,000} seafarers across \textbf{33} shipping companies: Expo/React Native app, Express/PostgreSQL backend, React admin console and Cloudflare Workers services.}
+\resumeItem{Fixed a notification write explosion on a \textbf{9.4M}-row, \textbf{9.5GB} table (2.36M inserts/month peak): removed duplicate creation for the same event, redesigned the read-tracking path so unread counts no longer require counting queries, and bounded fan-out at a \textbf{200}-recipient push cap.}
+\resumeItem{Rebuilt chat for ship-scoped communities (rooms, reactions, read receipts, presence on Redis at a \textbf{45s} TTL), scaled Socket.IO with the Redis adapter and diagnosed a silent SSE outage caused by edge 30s stream termination.}
+\resumeItem{Built the social feed (media carousels, threaded comments, likes, saves) with an in-database SQL ranking engine over engagement, dwell quality and author diversity, plus session-cursor pagination for stable ranked feeds.}
+\resumeItem{Designed a server-side AI layer: a provider router over OpenAI, Azure and Cloudflare with a circuit breaker and per-call cost tracking, plus an \textbf{18}-check moderation pipeline with per-tenant limits.}
+\resumeItem{Shipped a standalone Better Auth service on Cloudflare D1 (OAuth/OIDC, passkeys, TOTP, magic links, Turnstile) with a transparent bcrypt $\to$ scrypt rehash, so no forced password resets.}
+\resumeItem{Shipped product surfaces end to end: surveys (targeting rules, \textbf{15} answer types, per-question analytics), the event lifecycle (approvals, rosters, attendance), the coin/points economy with leaderboards, and wellbeing features (mood tracking, helpline surfacing, OPM/MBTI assessments).}
+\resumeItem{Optimised the mobile app for weak connectivity: FlashList recycling, client-side WebP compression, presigned direct-to-storage uploads and CDN-warmed thumbnails.}
+\resumeItem{Established team engineering standards (Conventional Commits, semantic-release, a fingerprint-gated EAS pipeline that blocks OTA publishes on a runtime fingerprint mismatch) and wrote the PRDs, a REST API audit, and architecture research for chat, presence/read performance and feed design.}
 \resumeItemListEnd
 
 \resumeSubheading
